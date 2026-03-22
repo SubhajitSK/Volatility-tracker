@@ -1,0 +1,305 @@
+/* ============================================================
+   Binance Volatility Scanner — Stylesheet
+   ============================================================ */
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #0f0f17; }
+::-webkit-scrollbar-thumb { background: #3a3a52; border-radius: 2px; }
+
+/* ---------- Grid background ---------- */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(78, 78, 120, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78, 78, 120, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+  background: linear-gradient(135deg, #14141e 0%, #1a1a26 100%);
+  border: 1px solid #20202e;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.3), transparent);
+}
+
+/* ---------- Pill buttons ---------- */
+.pill-btn {
+  background: #14141e;
+  border: 1px solid #20202e;
+  color: #7070a0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+
+.pill-btn:hover {
+  border-color: #52526e;
+  color: #9090b8;
+}
+
+.pill-btn.active {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.4);
+  color: #a78bfa;
+}
+
+/* ---------- Table ---------- */
+thead th {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+}
+
+thead th:hover { color: #9090b8 !important; }
+
+tbody tr {
+  border-bottom: 1px solid #14141e;
+  transition: background 0.1s;
+}
+
+tbody tr:hover { background: rgba(167, 139, 250, 0.04); }
+
+/* ---------- Volatility bar ---------- */
+.vol-bar-track {
+  background: #1a1a26;
+  height: 3px;
+  border-radius: 2px;
+  flex: 1;
+  max-width: 80px;
+}
+
+.vol-bar-fill {
+  height: 3px;
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* ---------- Volatility tag ---------- */
+.tag {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* ---------- Scanner line ---------- */
+.scanner-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 229, 160, 0.3),
+    rgba(0, 229, 160, 0.6),
+    rgba(0, 229, 160, 0.3),
+    transparent
+  );
+  animation: scan 3s linear infinite;
+  pointer-events: none;
+}
+
+/* ---------- Progress bar ---------- */
+.progress-track {
+  background: #14141e;
+  height: 2px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 2px;
+  background: linear-gradient(90deg, #a78bfa, #00e5a0);
+  border-radius: 1px;
+  transition: width 1s linear;
+}
+
+/* ---------- Pagination ---------- */
+#pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  min-height: 32px;
+}
+
+.pg-info {
+  font-size: 11px;
+  color: #52526e;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.02em;
+}
+
+.pg-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pg-btn {
+  background: #14141e;
+  border: 1px solid #20202e;
+  color: #7070a0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.pg-btn:hover:not(:disabled) {
+  border-color: #52526e;
+  color: #9090b8;
+}
+
+.pg-num {
+  min-width: 30px;
+  text-align: center;
+  padding: 4px 6px;
+}
+
+.pg-current {
+  background: rgba(167, 139, 250, 0.12);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #a78bfa;
+  cursor: default;
+}
+
+.pg-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pg-ellipsis {
+  font-size: 11px;
+  color: #3a3a52;
+  padding: 0 4px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ---------- Glow text ---------- */
+.text-glow-green { text-shadow: 0 0 12px rgba(0, 229, 160, 0.5); }
+.text-glow-red   { text-shadow: 0 0 12px rgba(255, 77, 106, 0.5); }
+
+/* ---------- Row entry animation ---------- */
+.row-anim {
+  animation: rowIn 0.25s ease forwards;
+  opacity: 0;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(500%); }
+}
+
+/* ---------- Pagination ---------- */
+.pagination-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  min-height: 32px;
+}
+
+.pg-info {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #52526e;
+  letter-spacing: 0.03em;
+}
+
+.pg-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pg-btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid #20202e;
+  background: #14141e;
+  color: #7070a0;
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.pg-btn:hover:not(:disabled) {
+  border-color: #52526e;
+  color: #9090b8;
+}
+
+.pg-num {
+  padding: 4px 8px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.pg-current {
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.4);
+  color: #a78bfa;
+  cursor: default;
+}
+
+.pg-disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pg-ellipsis {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #3a3a52;
+  padding: 0 4px;
+  user-select: none;
+}
